@@ -34,6 +34,10 @@ map("n", "gi", vim.lsp.buf.implementation, { desc = "LSP: Go to Implementation" 
 map("n", "K", vim.lsp.buf.hover, { desc = "LSP: Hover Doc" })
 map("n", "<C-k>", vim.lsp.buf.signature_help, { desc = "LSP: Signature Help" })
 map("n", "gl", vim.diagnostic.open_float, { desc = "Show diagnostics under cursor" })
+-- inlay hints start off, this toggles them for every buffer
+map("n", "<leader>ih", function()
+    vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+end, { desc = "LSP: Toggle Inlay Hints" })
 
 -- persistence mappings
 map("n", "<leader>qs", function()
