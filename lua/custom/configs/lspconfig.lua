@@ -76,7 +76,13 @@ lspconfig("bearls", {
     cmd = { "bearls" }, -- or { vim.fn.expand("~/dev/bearls/build/bearls") } to skip installing
     filetypes = { "bear" },
     root_markers = { ".git" },
-    on_attach = on_attach,
+    on_attach = function(client, bufnr)
+        on_attach(client, bufnr)
+        -- inlay type hints (e.g. `var x: i32`) start off, toggled per buffer
+        vim.keymap.set("n", "<leader>ih", function()
+            vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = bufnr }, { bufnr = bufnr })
+        end, { buffer = bufnr, desc = "toggle inlay hints" })
+    end,
     capabilities = capabilities,
     init_options = {
         importPaths = {}, -- e.g. { "lib", "/abs/path/to/bear/std" }
